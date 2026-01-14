@@ -1,0 +1,6 @@
+/* EduForesight AI - Main App Styles */
+
+.App {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+}
