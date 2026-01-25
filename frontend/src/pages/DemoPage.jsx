@@ -6,7 +6,7 @@ import { CausalChainDemo } from '../components/demos/CausalChainDemo';
 import { SilentStudentDemo } from '../components/demos/SilentStudentDemo';
 import { GitBranch, Brain, Bell } from 'lucide-react';
 
-export const DemoPage = ({ judgeMode }) => {
+export const DemoPage = () => {
   const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState(searchParams.get('feature') || 'counterfactual');
 
@@ -23,19 +23,12 @@ export const DemoPage = ({ judgeMode }) => {
       <section style={{ padding: '60px 0 40px' }}>
         <div className="container">
           <div className="text-center" style={{ maxWidth: '900px', margin: '0 auto' }}>
-            {judgeMode && (
-              <div className="judge-mode-badge" style={{ marginBottom: '20px', display: 'inline-block' }}>
-                🎯 INTERACTIVE DEMO
-              </div>
-            )}
+
             <h1 className="heading-1" style={{ marginBottom: '24px' }}>
               LIVE DEMO
             </h1>
             <p className="body-large" style={{ color: 'var(--text-secondary)' }}>
-              {judgeMode
-                ? 'Fully interactive decision intelligence platform. All calculations run in real-time.'
-                : 'Experience all three flagship features with interactive controls and real-time simulations.'
-              }
+              Experience all three flagship features with interactive controls and real-time simulations.
             </p>
           </div>
         </div>
@@ -45,12 +38,12 @@ export const DemoPage = ({ judgeMode }) => {
       <section style={{ padding: '40px 0 120px' }}>
         <div className="container">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-1 md:grid-cols-3 gap-4 mb-12" style={{ 
+            <TabsList className="grid w-full grid-cols-1 md:grid-cols-3 gap-4 mb-12" style={{
               backgroundColor: 'transparent',
               height: 'auto',
               padding: 0
             }}>
-              <TabsTrigger 
+              <TabsTrigger
                 value="counterfactual"
                 className="data-[state=active]:bg-brand-primary"
                 style={{
@@ -72,8 +65,8 @@ export const DemoPage = ({ judgeMode }) => {
                   <span>Counterfactual Analysis</span>
                 </div>
               </TabsTrigger>
-              
-              <TabsTrigger 
+
+              <TabsTrigger
                 value="causal"
                 style={{
                   padding: '20px',
@@ -94,8 +87,8 @@ export const DemoPage = ({ judgeMode }) => {
                   <span>Failure Chain Breaker</span>
                 </div>
               </TabsTrigger>
-              
-              <TabsTrigger 
+
+              <TabsTrigger
                 value="silent"
                 style={{
                   padding: '20px',
@@ -119,15 +112,15 @@ export const DemoPage = ({ judgeMode }) => {
             </TabsList>
 
             <TabsContent value="counterfactual">
-              <CounterfactualDemo judgeMode={judgeMode} />
+              <CounterfactualDemo />
             </TabsContent>
 
             <TabsContent value="causal">
-              <CausalChainDemo judgeMode={judgeMode} />
+              <CausalChainDemo />
             </TabsContent>
 
             <TabsContent value="silent">
-              <SilentStudentDemo judgeMode={judgeMode} />
+              <SilentStudentDemo />
             </TabsContent>
           </Tabs>
         </div>

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Brain, Menu, X, Target } from 'lucide-react';
 import { Switch } from './ui/switch';
 
-export const Navigation = ({ judgeMode, setJudgeMode }) => {
+export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -11,6 +11,7 @@ export const Navigation = ({ judgeMode, setJudgeMode }) => {
     { path: '/', label: 'Home' },
     { path: '/features', label: 'Features' },
     { path: '/demo', label: 'Live Demo' },
+    { path: '/eis', label: 'Early Warning' },
     { path: '/impact', label: 'Impact' }
   ];
 
@@ -22,10 +23,10 @@ export const Navigation = ({ judgeMode, setJudgeMode }) => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3" style={{ textDecoration: 'none' }}>
-            <div style={{ 
-              width: '48px', 
-              height: '48px', 
-              backgroundColor: 'var(--brand-primary)', 
+            <div style={{
+              width: '48px',
+              height: '48px',
+              backgroundColor: 'var(--brand-primary)',
               borderRadius: '12px',
               display: 'flex',
               alignItems: 'center',
@@ -61,18 +62,8 @@ export const Navigation = ({ judgeMode, setJudgeMode }) => {
                 {link.label}
               </Link>
             ))}
-            
-            {/* Judge Mode Toggle */}
-            <div className="flex items-center gap-3 ml-4" style={{ 
-              padding: '8px 16px', 
-              backgroundColor: 'var(--bg-card)',
-              borderRadius: '10rem',
-              border: '1px solid var(--border-medium)'
-            }}>
-              <Target size={18} color={judgeMode ? 'var(--brand-primary)' : 'var(--text-secondary)'} />
-              <span className="caption" style={{ fontSize: '0.75rem', color: judgeMode ? 'var(--brand-primary)' : 'var(--text-secondary)' }}>Judge Mode</span>
-              <Switch checked={judgeMode} onCheckedChange={setJudgeMode} />
-            </div>
+
+
           </div>
 
           {/* Mobile Menu Button */}
@@ -111,12 +102,8 @@ export const Navigation = ({ judgeMode, setJudgeMode }) => {
                   {link.label}
                 </Link>
               ))}
-              
-              <div className="flex items-center gap-3 mt-2" style={{ padding: '12px 0' }}>
-                <Target size={18} color={judgeMode ? 'var(--brand-primary)' : 'var(--text-secondary)'} />
-                <span className="body-small" style={{ color: judgeMode ? 'var(--brand-primary)' : 'var(--text-secondary)' }}>Judge Mode</span>
-                <Switch checked={judgeMode} onCheckedChange={setJudgeMode} />
-              </div>
+
+
             </div>
           </div>
         )}

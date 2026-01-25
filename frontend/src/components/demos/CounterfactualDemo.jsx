@@ -26,14 +26,14 @@ ChartJS.register(
   Filler
 );
 
-export const CounterfactualDemo = ({ judgeMode }) => {
+export const CounterfactualDemo = () => {
   const baseStudent = studentProfiles[0];
-  
+
   const [attendance, setAttendance] = useState(baseStudent.attendance);
   const [financialAid, setFinancialAid] = useState(baseStudent.financialAidReceived ? 100 : 0);
   const [mentorship, setMentorship] = useState(baseStudent.mentorshipReceived ? 100 : 0);
   const [interventionTiming, setInterventionTiming] = useState(1);
-  
+
   const [results, setResults] = useState({
     baseline: {
       dropoutProbability: baseStudent.dropoutRisk,
@@ -55,13 +55,13 @@ export const CounterfactualDemo = ({ judgeMode }) => {
     const financialImpact = financialAid * 0.25;
     const mentorshipImpact = mentorship * 0.15;
     const timingMultiplier = interventionTiming === 1 ? 1.3 : interventionTiming === 2 ? 1.0 : 0.7;
-    
+
     const totalImpact = (attendanceImpact + financialImpact + mentorshipImpact) * timingMultiplier;
-    
+
     const newDropoutProb = Math.max(5, Math.min(95, baseStudent.dropoutRisk - totalImpact));
     const newGPA = Math.min(4.0, baseStudent.gpa + (totalImpact * 0.015));
     const newEngagement = Math.min(100, baseStudent.engagementScore + totalImpact * 0.8);
-    
+
     setResults({
       baseline: {
         dropoutProbability: baseStudent.dropoutRisk,
@@ -140,7 +140,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
         max: 100,
         ticks: {
           color: '#888680',
-          callback: function(value) {
+          callback: function (value) {
             return value + '%';
           }
         },
@@ -161,19 +161,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
 
   return (
     <div>
-      {judgeMode && (
-        <div style={{ 
-          padding: '20px 24px', 
-          backgroundColor: 'var(--bg-card)',
-          border: '2px solid var(--brand-primary)',
-          borderRadius: '12px',
-          marginBottom: '32px'
-        }}>
-          <p className="body-small" style={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
-            🔥 JUDGE MODE: Use sliders to change intervention parameters. Watch outcomes recalculate in real-time. This is WHAT-IF analysis.
-          </p>
-        </div>
-      )}
+
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Controls Panel */}
@@ -181,11 +169,11 @@ export const CounterfactualDemo = ({ judgeMode }) => {
           <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
             INTERVENTION PARAMETERS
           </h3>
-          
+
           <div className="space-y-8">
             {/* Student Profile */}
-            <div style={{ 
-              padding: '20px', 
+            <div style={{
+              padding: '20px',
               backgroundColor: 'var(--bg-page)',
               borderRadius: '12px',
               marginBottom: '24px'
@@ -194,7 +182,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
               <div className="heading-5" style={{ marginBottom: '4px' }}>{baseStudent.name}</div>
               <div className="body-small" style={{ color: 'var(--text-secondary)' }}>ID: {baseStudent.id}</div>
             </div>
-            
+
             {/* Attendance Slider */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
@@ -213,7 +201,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
                 Baseline: {baseStudent.attendance}% → Modified: {attendance}%
               </p>
             </div>
-            
+
             {/* Financial Aid */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
@@ -232,7 +220,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
                 Range: $0 - $5,000 per semester
               </p>
             </div>
-            
+
             {/* Mentorship */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
@@ -251,7 +239,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
                 0% = None, 100% = Weekly 1-on-1 sessions
               </p>
             </div>
-            
+
             {/* Timing */}
             <div>
               <label className="body-small" style={{ fontWeight: 600, marginBottom: '12px', display: 'block' }}>Intervention Timing</label>
@@ -291,34 +279,34 @@ export const CounterfactualDemo = ({ judgeMode }) => {
             <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
               OUTCOME COMPARISON
             </h3>
-            
+
             <div className="grid grid-cols-2 gap-6">
               {/* Baseline */}
               <div>
                 <div className="caption" style={{ color: 'var(--text-secondary)', marginBottom: '12px' }}>BASELINE FUTURE</div>
-                
+
                 <div style={{ marginBottom: '20px' }}>
                   <div className="caption" style={{ marginBottom: '4px' }}>Dropout Probability</div>
                   <div className="heading-3" style={{ fontSize: '2.5rem', color: '#ff4444', lineHeight: 1 }}>
                     {results.baseline.dropoutProbability}%
                   </div>
                 </div>
-                
+
                 <div style={{ marginBottom: '16px' }}>
                   <div className="caption" style={{ marginBottom: '4px' }}>Expected GPA</div>
                   <div className="heading-5">{results.baseline.expectedGPA}</div>
                 </div>
-                
+
                 <div style={{ marginBottom: '16px' }}>
                   <div className="caption" style={{ marginBottom: '4px' }}>Engagement</div>
                   <div className="heading-5">{results.baseline.engagementScore}%</div>
                 </div>
               </div>
-              
+
               {/* Alternate */}
               <div>
                 <div className="caption" style={{ color: 'var(--brand-primary)', marginBottom: '12px' }}>ALTERNATE FUTURE</div>
-                
+
                 <div style={{ marginBottom: '20px' }}>
                   <div className="caption" style={{ marginBottom: '4px' }}>Dropout Probability</div>
                   <div className="heading-3" style={{ fontSize: '2.5rem', color: 'var(--brand-primary)', lineHeight: 1 }}>
@@ -333,7 +321,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
                     </div>
                   )}
                 </div>
-                
+
                 <div style={{ marginBottom: '16px' }}>
                   <div className="caption" style={{ marginBottom: '4px' }}>Expected GPA</div>
                   <div className="heading-5">{results.alternate.expectedGPA}</div>
@@ -344,7 +332,7 @@ export const CounterfactualDemo = ({ judgeMode }) => {
                     </div>
                   )}
                 </div>
-                
+
                 <div style={{ marginBottom: '16px' }}>
                   <div className="caption" style={{ marginBottom: '4px' }}>Engagement</div>
                   <div className="heading-5">{results.alternate.engagementScore}%</div>
@@ -358,16 +346,16 @@ export const CounterfactualDemo = ({ judgeMode }) => {
               </div>
             </div>
           </div>
-          
+
           {/* Chart */}
           <div className="feature-card" style={{ borderRadius: '16px', padding: '32px', height: '400px' }}>
             <Line data={chartData} options={chartOptions} />
           </div>
         </div>
       </div>
-      
+
       {/* Key Insights */}
-      <div style={{ 
+      <div style={{
         marginTop: '32px',
         padding: '24px',
         backgroundColor: 'var(--secondary-olive)',
@@ -375,11 +363,11 @@ export const CounterfactualDemo = ({ judgeMode }) => {
       }}>
         <div className="caption" style={{ color: 'var(--brand-primary)', marginBottom: '12px' }}>KEY INSIGHT</div>
         <p className="body-medium" style={{ color: 'var(--text-white)' }}>
-          {interventionTiming === 1 
+          {interventionTiming === 1
             ? '🎯 Early intervention (Semester 1) shows maximum impact. Earlier = better outcomes.'
             : interventionTiming === 2
-            ? '⚠️ Mid-term intervention still effective, but some opportunities already missed.'
-            : '🚨 Late intervention (Semester 3) has reduced effectiveness. Early action is critical.'
+              ? '⚠️ Mid-term intervention still effective, but some opportunities already missed.'
+              : '🚨 Late intervention (Semester 3) has reduced effectiveness. Early action is critical.'
           }
         </p>
       </div>

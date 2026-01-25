@@ -203,18 +203,18 @@ export const systemMetrics = {
 export const calculateCounterfactual = (baselineStudent, interventionType, timing = 'early') => {
   const scenarios = counterfactualScenarios.interventions;
   const intervention = scenarios[interventionType] || scenarios.financialAid;
-  
+
   // Adjust based on timing
   const timingMultiplier = timing === 'early' ? 1.2 : 0.9;
-  
+
   return {
-    dropoutProbability: Math.max(0, Math.min(100, 
+    dropoutProbability: Math.max(0, Math.min(100,
       baselineStudent.dropoutRisk - (intervention.dropoutProbability * timingMultiplier / 10)
     )),
-    expectedGPA: Math.min(4.0, 
+    expectedGPA: Math.min(4.0,
       baselineStudent.gpa + ((intervention.expectedGPA - 2.8) * timingMultiplier)
     ),
-    engagementScore: Math.min(100, 
+    engagementScore: Math.min(100,
       baselineStudent.engagementScore + ((intervention.engagementScore - 45) * timingMultiplier)
     ),
     completionProbability: Math.min(100, intervention.completionProbability * timingMultiplier)
@@ -226,7 +226,7 @@ export const calculateRiskScore = (attendance, gpa, engagement, financialAid) =>
   const gpaRisk = (4.0 - gpa) * 15;
   const engagementRisk = (100 - engagement) * 0.25;
   const financialRisk = financialAid ? 0 : 15;
-  
+
   return Math.min(100, Math.round(attendanceRisk + gpaRisk + engagementRisk + financialRisk));
 };
 
@@ -234,6 +234,27 @@ export const calculateSilenceScore = (complaints, helpSeeking, socialInteraction
   const complaintFactor = (5 - complaints) * 15;
   const helpSeekingFactor = (50 - helpSeeking) * 0.8;
   const socialFactor = (100 - socialInteraction) * 0.4;
-  
+
   return Math.min(100, Math.round(complaintFactor + helpSeekingFactor + socialFactor));
 };
+
+export const eisAlerts = [
+  {
+    id: 'EIS001',
+    name: 'Aman',
+    class: 'Class 8',
+    riskScore: 82,
+    reason: 'Attendance ↓, Marks ↓',
+    status: 'Pending',
+    history: []
+  },
+  {
+    id: 'EIS002',
+    name: 'Riya',
+    class: 'Class 7',
+    riskScore: 65,
+    reason: 'Engagement ↓',
+    status: 'Pending',
+    history: []
+  }
+];

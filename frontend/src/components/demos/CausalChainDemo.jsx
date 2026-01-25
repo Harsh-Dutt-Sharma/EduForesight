@@ -3,26 +3,14 @@ import { studentProfiles, causalChains } from '../../data/mockData';
 import { AlertCircle, ArrowDown, Target } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
-export const CausalChainDemo = ({ judgeMode }) => {
+export const CausalChainDemo = () => {
   const [selectedStudent, setSelectedStudent] = useState('STU001');
   const chain = causalChains[selectedStudent];
   const student = studentProfiles.find(s => s.id === selectedStudent);
 
   return (
     <div>
-      {judgeMode && (
-        <div style={{ 
-          padding: '20px 24px', 
-          backgroundColor: 'var(--bg-card)',
-          border: '2px solid var(--brand-primary)',
-          borderRadius: '12px',
-          marginBottom: '32px'
-        }}>
-          <p className="body-small" style={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
-            🧠 JUDGE MODE: Dropout is a PROCESS. We map the entire causal chain and identify the optimal break point. This demonstrates causal reasoning.
-          </p>
-        </div>
-      )}
+
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Student Selection */}
@@ -30,7 +18,7 @@ export const CausalChainDemo = ({ judgeMode }) => {
           <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
             SELECT STUDENT
           </h3>
-          
+
           <div className="space-y-4">
             {studentProfiles.map((s) => (
               <button
@@ -48,25 +36,25 @@ export const CausalChainDemo = ({ judgeMode }) => {
                   textAlign: 'left'
                 }}
               >
-                <div className="heading-5" style={{ 
+                <div className="heading-5" style={{
                   marginBottom: '8px',
                   color: selectedStudent === s.id ? 'var(--text-inverse)' : 'var(--text-white)'
                 }}>
                   {s.name}
                 </div>
-                <div className="body-small" style={{ 
+                <div className="body-small" style={{
                   marginBottom: '12px',
                   color: selectedStudent === s.id ? 'var(--text-inverse)' : 'var(--text-secondary)'
                 }}>
                   {s.id}
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="caption" style={{ 
+                  <span className="caption" style={{
                     color: selectedStudent === s.id ? 'var(--text-inverse)' : 'var(--text-secondary)'
                   }}>
                     Risk Score
                   </span>
-                  <span className="heading-5" style={{ 
+                  <span className="heading-5" style={{
                     fontSize: '1.2rem',
                     color: selectedStudent === s.id ? 'var(--text-inverse)' : '#ff4444'
                   }}>
@@ -76,9 +64,9 @@ export const CausalChainDemo = ({ judgeMode }) => {
               </button>
             ))}
           </div>
-          
+
           {/* Student Stats */}
-          <div style={{ 
+          <div style={{
             marginTop: '24px',
             padding: '20px',
             backgroundColor: 'var(--bg-page)',
@@ -112,11 +100,11 @@ export const CausalChainDemo = ({ judgeMode }) => {
             <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
               CAUSAL CHAIN ANALYSIS
             </h3>
-            
+
             <div style={{ position: 'relative' }}>
               {chain.chain.map((stage, idx) => (
                 <div key={idx} style={{ marginBottom: idx < chain.chain.length - 1 ? '24px' : '0' }}>
-                  <div style={{ 
+                  <div style={{
                     padding: '24px',
                     backgroundColor: 'var(--bg-page)',
                     borderRadius: '12px',
@@ -140,7 +128,7 @@ export const CausalChainDemo = ({ judgeMode }) => {
                         🎯 BREAK POINT
                       </div>
                     )}
-                    
+
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
                       <div>
                         <div className="heading-5" style={{ marginBottom: '8px', color: stage.stage === chain.breakPoint ? 'var(--brand-primary)' : 'var(--text-white)' }}>
@@ -150,11 +138,11 @@ export const CausalChainDemo = ({ judgeMode }) => {
                           {stage.description}
                         </p>
                       </div>
-                      <div style={{ 
+                      <div style={{
                         minWidth: '60px',
                         textAlign: 'right'
                       }}>
-                        <div className="heading-4" style={{ 
+                        <div className="heading-4" style={{
                           fontSize: '1.8rem',
                           lineHeight: 1,
                           color: stage.impact > 70 ? '#ff4444' : stage.impact > 50 ? '#ffaa44' : 'var(--brand-primary)'
@@ -164,27 +152,27 @@ export const CausalChainDemo = ({ judgeMode }) => {
                         <div className="caption" style={{ color: 'var(--text-secondary)' }}>IMPACT</div>
                       </div>
                     </div>
-                    
+
                     {/* Impact Bar */}
-                    <div style={{ 
-                      width: '100%', 
-                      height: '8px', 
+                    <div style={{
+                      width: '100%',
+                      height: '8px',
                       backgroundColor: 'var(--bg-card)',
                       borderRadius: '4px',
                       overflow: 'hidden',
                       marginTop: '16px'
                     }}>
-                      <div style={{ 
-                        width: `${stage.impact}%`, 
-                        height: '100%', 
+                      <div style={{
+                        width: `${stage.impact}%`,
+                        height: '100%',
                         backgroundColor: stage.impact > 70 ? '#ff4444' : stage.impact > 50 ? '#ffaa44' : 'var(--brand-primary)',
                         transition: 'width 0.3s ease'
                       }} />
                     </div>
                   </div>
-                  
+
                   {idx < chain.chain.length - 1 && (
-                    <div style={{ 
+                    <div style={{
                       display: 'flex',
                       justifyContent: 'center',
                       margin: '12px 0'
@@ -196,18 +184,18 @@ export const CausalChainDemo = ({ judgeMode }) => {
               ))}
             </div>
           </div>
-          
+
           {/* Intervention Recommendation */}
-          <div className="feature-card" style={{ 
-            borderRadius: '16px', 
+          <div className="feature-card" style={{
+            borderRadius: '16px',
             padding: '32px',
             backgroundColor: 'var(--secondary-olive)',
             border: '2px solid var(--brand-primary)'
           }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px' }}>
-              <div style={{ 
-                width: '64px', 
-                height: '64px', 
+              <div style={{
+                width: '64px',
+                height: '64px',
                 backgroundColor: 'var(--brand-primary)',
                 borderRadius: '16px',
                 display: 'flex',
@@ -217,21 +205,21 @@ export const CausalChainDemo = ({ judgeMode }) => {
               }}>
                 <Target size={32} color="var(--text-inverse)" />
               </div>
-              
+
               <div style={{ flex: 1 }}>
                 <div className="caption" style={{ color: 'var(--brand-primary)', marginBottom: '8px' }}>RECOMMENDED INTERVENTION</div>
                 <h4 className="heading-4" style={{ marginBottom: '12px' }}>Root Cause: {chain.rootCause}</h4>
                 <p className="body-medium" style={{ color: 'var(--text-white)' }}>
                   {chain.intervention}
                 </p>
-                
-                <div style={{ 
+
+                <div style={{
                   marginTop: '20px',
                   display: 'flex',
                   gap: '16px',
                   flexWrap: 'wrap'
                 }}>
-                  <div style={{ 
+                  <div style={{
                     padding: '12px 20px',
                     backgroundColor: 'var(--bg-card)',
                     borderRadius: '8px'
@@ -239,8 +227,8 @@ export const CausalChainDemo = ({ judgeMode }) => {
                     <div className="caption" style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>BREAK POINT</div>
                     <div className="body-small" style={{ fontWeight: 600 }}>{chain.breakPoint}</div>
                   </div>
-                  
-                  <div style={{ 
+
+                  <div style={{
                     padding: '12px 20px',
                     backgroundColor: 'var(--bg-card)',
                     borderRadius: '8px'
@@ -248,8 +236,8 @@ export const CausalChainDemo = ({ judgeMode }) => {
                     <div className="caption" style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>CHAIN LENGTH</div>
                     <div className="body-small" style={{ fontWeight: 600 }}>{chain.chain.length} stages</div>
                   </div>
-                  
-                  <div style={{ 
+
+                  <div style={{
                     padding: '12px 20px',
                     backgroundColor: 'var(--bg-card)',
                     borderRadius: '8px'

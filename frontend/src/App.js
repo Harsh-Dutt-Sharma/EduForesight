@@ -7,20 +7,22 @@ import { Footer } from './components/Footer';
 import { LandingPage } from './pages/LandingPage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { DemoPage } from './pages/DemoPage';
+import { EISPage } from './pages/EISPage';
 import { ImpactPage } from './pages/ImpactPage';
 
 function App() {
-  const [judgeMode, setJudgeMode] = useState(false);
+
 
   return (
     <div className="App">
       <BrowserRouter>
-        <Navigation judgeMode={judgeMode} setJudgeMode={setJudgeMode} />
+        <Navigation />
         <Routes>
-          <Route path="/" element={<LandingPage judgeMode={judgeMode} />} />
-          <Route path="/features" element={<FeaturesPage judgeMode={judgeMode} />} />
-          <Route path="/demo" element={<DemoPage judgeMode={judgeMode} />} />
-          <Route path="/impact" element={<ImpactPage judgeMode={judgeMode} />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/features" element={<FeaturesPage />} />
+          <Route path="/demo" element={<DemoPage />} />
+          <Route path="/eis" element={<EISPage />} />
+          <Route path="/impact" element={<ImpactPage />} />
         </Routes>
         <Footer />
       </BrowserRouter>

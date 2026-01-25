@@ -3,26 +3,18 @@ import { TrendingUp, DollarSign, Users, Target, Award, Zap } from 'lucide-react'
 import { systemMetrics, interventionImpact } from '../data/mockData';
 import { Link } from 'react-router-dom';
 
-export const ImpactPage = ({ judgeMode }) => {
+export const ImpactPage = () => {
   return (
     <div className="animate-fade-in" style={{ paddingTop: '100px' }}>
       {/* Header */}
       <section style={{ padding: '80px 0' }}>
         <div className="container">
           <div className="text-center" style={{ maxWidth: '900px', margin: '0 auto' }}>
-            {judgeMode && (
-              <div className="judge-mode-badge" style={{ marginBottom: '20px', display: 'inline-block' }}>
-                POLICY & RESEARCH IMPACT
-              </div>
-            )}
             <h1 className="heading-1" style={{ marginBottom: '32px' }}>
-              {judgeMode ? 'REAL WORLD IMPACT' : 'IMPACT & POLICY USE'}
+              IMPACT & POLICY USE
             </h1>
             <p className="body-large" style={{ color: 'var(--text-secondary)' }}>
-              {judgeMode
-                ? 'This isn\'t just a prediction tool. It\'s decision intelligence for education policy.'
-                : 'EduForesight AI enables data-driven policy decisions that prevent dropouts and save lives.'
-              }
+              EduForesight AI enables data-driven policy decisions that prevent dropouts and save lives.
             </p>
           </div>
         </div>
@@ -37,7 +29,7 @@ export const ImpactPage = ({ judgeMode }) => {
             </div>
             <h2 className="heading-2">BY THE NUMBERS</h2>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="feature-card" style={{ borderRadius: '16px', textAlign: 'center' }}>
               <Users size={48} color="var(--brand-primary)" style={{ margin: '0 auto 20px' }} />
@@ -46,7 +38,7 @@ export const ImpactPage = ({ judgeMode }) => {
               </div>
               <p className="body-small" style={{ color: 'var(--text-secondary)' }}>Students Analyzed</p>
             </div>
-            
+
             <div className="feature-card" style={{ borderRadius: '16px', textAlign: 'center' }}>
               <Target size={48} color="var(--brand-primary)" style={{ margin: '0 auto 20px' }} />
               <div className="heading-2" style={{ fontSize: '3rem', marginBottom: '8px', lineHeight: 1 }}>
@@ -54,7 +46,7 @@ export const ImpactPage = ({ judgeMode }) => {
               </div>
               <p className="body-small" style={{ color: 'var(--text-secondary)' }}>At-Risk Students Detected</p>
             </div>
-            
+
             <div className="feature-card" style={{ borderRadius: '16px', textAlign: 'center' }}>
               <Zap size={48} color="var(--brand-primary)" style={{ margin: '0 auto 20px' }} />
               <div className="heading-2" style={{ fontSize: '3rem', marginBottom: '8px', lineHeight: 1 }}>
@@ -62,7 +54,7 @@ export const ImpactPage = ({ judgeMode }) => {
               </div>
               <p className="body-small" style={{ color: 'var(--text-secondary)' }}>Interventions Deployed</p>
             </div>
-            
+
             <div className="feature-card" style={{ borderRadius: '16px', textAlign: 'center' }}>
               <Award size={48} color="var(--brand-primary)" style={{ margin: '0 auto 20px' }} />
               <div className="heading-2" style={{ fontSize: '3rem', marginBottom: '8px', lineHeight: 1 }}>
@@ -82,13 +74,9 @@ export const ImpactPage = ({ judgeMode }) => {
               COST-EFFECTIVENESS ANALYSIS
             </div>
             <h2 className="heading-2">INTERVENTION ROI</h2>
-            {judgeMode && (
-              <p className="body-medium" style={{ color: 'var(--text-secondary)', marginTop: '20px' }}>
-                Policy decisions need economic justification. Here's the data.
-              </p>
-            )}
+
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
@@ -108,9 +96,9 @@ export const ImpactPage = ({ judgeMode }) => {
               }
             ].map((intervention, idx) => (
               <div key={idx} className="feature-card" style={{ borderRadius: '16px', padding: '32px' }}>
-                <div style={{ 
-                  width: '64px', 
-                  height: '64px', 
+                <div style={{
+                  width: '64px',
+                  height: '64px',
                   backgroundColor: 'var(--secondary-olive)',
                   borderRadius: '16px',
                   display: 'flex',
@@ -120,9 +108,9 @@ export const ImpactPage = ({ judgeMode }) => {
                 }}>
                   <intervention.icon size={32} color="var(--brand-primary)" />
                 </div>
-                
+
                 <h3 className="heading-4" style={{ marginBottom: '24px' }}>{intervention.name}</h3>
-                
+
                 <div className="space-y-4">
                   <div>
                     <div className="caption" style={{ marginBottom: '8px' }}>Cost per Student</div>
@@ -130,21 +118,21 @@ export const ImpactPage = ({ judgeMode }) => {
                       ${intervention.data.costPerStudent.toLocaleString()}
                     </div>
                   </div>
-                  
+
                   <div>
                     <div className="caption" style={{ marginBottom: '8px' }}>Dropout Reduction</div>
                     <div className="heading-4" style={{ color: 'var(--brand-primary)' }}>
                       {intervention.data.dropoutReduction}%
                     </div>
                   </div>
-                  
+
                   <div>
                     <div className="caption" style={{ marginBottom: '8px' }}>ROI Multiplier</div>
                     <div className="heading-4" style={{ color: 'var(--brand-primary)' }}>
                       {intervention.data.roiMultiplier}x
                     </div>
                   </div>
-                  
+
                   <div>
                     <div className="caption" style={{ marginBottom: '8px' }}>Implementation Time</div>
                     <div className="body-small" style={{ fontWeight: 600 }}>
@@ -155,20 +143,8 @@ export const ImpactPage = ({ judgeMode }) => {
               </div>
             ))}
           </div>
-          
-          {judgeMode && (
-            <div style={{ 
-              marginTop: '40px',
-              padding: '24px',
-              backgroundColor: 'var(--secondary-olive)',
-              borderRadius: '12px',
-              textAlign: 'center'
-            }}>
-              <p className="body-medium" style={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
-                📊 JUDGE INSIGHT: Early intervention has highest ROI (6.5x). Decision intelligence shows WHEN to act, not just WHO to help.
-              </p>
-            </div>
-          )}
+
+
         </div>
       </section>
 
@@ -181,7 +157,7 @@ export const ImpactPage = ({ judgeMode }) => {
             </div>
             <h2 className="heading-2">POLICY USE CASES</h2>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
@@ -212,19 +188,19 @@ export const ImpactPage = ({ judgeMode }) => {
                 <p className="body-small" style={{ color: 'var(--text-white)', marginBottom: '24px' }}>
                   {useCase.description}
                 </p>
-                
+
                 <div className="caption" style={{ color: 'var(--brand-primary)', marginBottom: '12px' }}>KEY OUTCOMES</div>
                 <ul style={{ listStyle: 'none', padding: 0 }}>
                   {useCase.outcomes.map((outcome, i) => (
-                    <li key={i} style={{ 
-                      display: 'flex', 
-                      alignItems: 'flex-start', 
+                    <li key={i} style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
                       gap: '12px',
                       marginBottom: '8px'
                     }}>
-                      <div style={{ 
-                        width: '6px', 
-                        height: '6px', 
+                      <div style={{
+                        width: '6px',
+                        height: '6px',
                         backgroundColor: 'var(--brand-primary)',
                         borderRadius: '50%',
                         marginTop: '8px',
@@ -246,18 +222,15 @@ export const ImpactPage = ({ judgeMode }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <div className="caption" style={{ color: 'var(--brand-primary)', marginBottom: '12px' }}>
-                {judgeMode ? 'TECHNICAL APPROACH' : 'METHODOLOGY'}
+                METHODOLOGY
               </div>
               <h2 className="heading-2" style={{ marginBottom: '24px' }}>
-                {judgeMode ? 'RESEARCH-GRADE AI' : 'BUILT ON SOLID RESEARCH'}
+                BUILT ON SOLID RESEARCH
               </h2>
               <p className="body-medium" style={{ color: 'var(--text-white)', marginBottom: '24px' }}>
-                {judgeMode
-                  ? 'We use techniques from economics and policy research, not just machine learning.'
-                  : 'Our approach combines causal inference, counterfactual reasoning, and behavioral pattern analysis.'
-                }
+                Our approach combines causal inference, counterfactual reasoning, and behavioral pattern analysis.
               </p>
-              
+
               <div className="space-y-4">
                 {[
                   {
@@ -277,7 +250,7 @@ export const ImpactPage = ({ judgeMode }) => {
                     desc: 'Optimal intervention timing and resource allocation'
                   }
                 ].map((item, idx) => (
-                  <div key={idx} style={{ 
+                  <div key={idx} style={{
                     padding: '16px 20px',
                     backgroundColor: 'var(--bg-card)',
                     borderRadius: '12px',
@@ -289,12 +262,12 @@ export const ImpactPage = ({ judgeMode }) => {
                 ))}
               </div>
             </div>
-            
+
             <div className="feature-card" style={{ borderRadius: '16px', padding: '40px' }}>
               <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
                 WHY THIS MATTERS
               </h3>
-              
+
               <div className="space-y-6">
                 <div>
                   <div className="heading-5" style={{ marginBottom: '8px' }}>For Students</div>
@@ -302,21 +275,21 @@ export const ImpactPage = ({ judgeMode }) => {
                     Get help before crisis. Interventions when they work best, not when it's too late.
                   </p>
                 </div>
-                
+
                 <div>
                   <div className="heading-5" style={{ marginBottom: '8px' }}>For Institutions</div>
                   <p className="body-small" style={{ color: 'var(--text-secondary)' }}>
                     Optimize support budgets. Know which interventions work for which students.
                   </p>
                 </div>
-                
+
                 <div>
                   <div className="heading-5" style={{ marginBottom: '8px' }}>For Policymakers</div>
                   <p className="body-small" style={{ color: 'var(--text-secondary)' }}>
                     Design evidence-based policies. Simulate outcomes before implementation.
                   </p>
                 </div>
-                
+
                 <div>
                   <div className="heading-5" style={{ marginBottom: '8px' }}>For Society</div>
                   <p className="body-small" style={{ color: 'var(--text-secondary)' }}>
@@ -333,13 +306,10 @@ export const ImpactPage = ({ judgeMode }) => {
       <section style={{ padding: '80px 0', backgroundColor: 'var(--secondary-olive)' }}>
         <div className="container text-center">
           <h2 className="heading-2" style={{ marginBottom: '32px' }}>
-            {judgeMode ? 'THIS SHOULD EXIST IN THE REAL WORLD' : 'JOIN THE MOVEMENT'}
+            JOIN THE MOVEMENT
           </h2>
           <p className="body-large" style={{ marginBottom: '40px', maxWidth: '700px', margin: '0 auto 40px' }}>
-            {judgeMode
-              ? 'Decision intelligence for education policy. Built for impact. Ready to deploy.'
-              : 'Be part of the solution to prevent student dropouts with AI-powered decision intelligence.'
-            }
+            Be part of the solution to prevent student dropouts with AI-powered decision intelligence.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/demo" className="btn-primary">

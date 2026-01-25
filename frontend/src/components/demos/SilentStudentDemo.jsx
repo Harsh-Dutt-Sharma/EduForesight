@@ -21,7 +21,7 @@ ChartJS.register(
   Legend
 );
 
-export const SilentStudentDemo = ({ judgeMode }) => {
+export const SilentStudentDemo = () => {
   const [selectedStudent, setSelectedStudent] = useState(silentStudents[0]);
 
   const radarData = {
@@ -92,19 +92,7 @@ export const SilentStudentDemo = ({ judgeMode }) => {
 
   return (
     <div>
-      {judgeMode && (
-        <div style={{ 
-          padding: '20px 24px', 
-          backgroundColor: 'var(--bg-card)',
-          border: '2px solid var(--brand-primary)',
-          borderRadius: '12px',
-          marginBottom: '32px'
-        }}>
-          <p className="body-small" style={{ color: 'var(--brand-primary)', fontWeight: 600 }}>
-            🔇 JUDGE MODE: Low noise, high risk. The students who don't complain but are at critical danger. This solves the invisible problem.
-          </p>
-        </div>
-      )}
+
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Student Cards */}
@@ -127,13 +115,13 @@ export const SilentStudentDemo = ({ judgeMode }) => {
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px' }}>
                 <div>
-                  <div className="heading-5" style={{ 
+                  <div className="heading-5" style={{
                     marginBottom: '4px',
                     color: selectedStudent.id === student.id ? 'var(--text-inverse)' : 'var(--text-white)'
                   }}>
                     {student.name}
                   </div>
-                  <div className="caption" style={{ 
+                  <div className="caption" style={{
                     color: selectedStudent.id === student.id ? 'var(--text-inverse)' : 'var(--text-secondary)'
                   }}>
                     {student.id}
@@ -150,16 +138,16 @@ export const SilentStudentDemo = ({ judgeMode }) => {
                   {student.silenceScore > 85 ? 'CRITICAL' : student.silenceScore > 75 ? 'HIGH' : 'MEDIUM'}
                 </div>
               </div>
-              
+
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <div className="caption" style={{ 
+                  <div className="caption" style={{
                     marginBottom: '4px',
                     color: selectedStudent.id === student.id ? 'var(--text-inverse)' : 'var(--text-secondary)'
                   }}>
                     Silence Score
                   </div>
-                  <div className="heading-4" style={{ 
+                  <div className="heading-4" style={{
                     fontSize: '1.8rem',
                     lineHeight: 1,
                     color: selectedStudent.id === student.id ? 'var(--text-inverse)' : '#ff4444'
@@ -168,13 +156,13 @@ export const SilentStudentDemo = ({ judgeMode }) => {
                   </div>
                 </div>
                 <div>
-                  <div className="caption" style={{ 
+                  <div className="caption" style={{
                     marginBottom: '4px',
                     color: selectedStudent.id === student.id ? 'var(--text-inverse)' : 'var(--text-secondary)'
                   }}>
                     Risk Score
                   </div>
-                  <div className="heading-4" style={{ 
+                  <div className="heading-4" style={{
                     fontSize: '1.8rem',
                     lineHeight: 1,
                     color: selectedStudent.id === student.id ? 'var(--text-inverse)' : '#ff4444'
@@ -185,8 +173,8 @@ export const SilentStudentDemo = ({ judgeMode }) => {
               </div>
             </button>
           ))}
-          
-          <div style={{ 
+
+          <div style={{
             padding: '20px',
             backgroundColor: 'var(--secondary-olive)',
             borderRadius: '12px',
@@ -213,13 +201,13 @@ export const SilentStudentDemo = ({ judgeMode }) => {
               <Radar data={radarData} options={radarOptions} />
             </div>
           </div>
-          
+
           {/* Indicators Breakdown */}
           <div className="feature-card" style={{ borderRadius: '16px', padding: '32px' }}>
             <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
               SILENCE INDICATORS
             </h3>
-            
+
             <div className="space-y-5">
               {selectedStudent.indicators.map((indicator, idx) => (
                 <div key={idx}>
@@ -229,10 +217,10 @@ export const SilentStudentDemo = ({ judgeMode }) => {
                       <span className="heading-5" style={{ fontSize: '1.2rem' }}>{indicator.value}</span>
                       <span style={{
                         padding: '4px 10px',
-                        backgroundColor: 
+                        backgroundColor:
                           indicator.severity === 'critical' ? '#ff4444' :
-                          indicator.severity === 'high' ? '#ffaa44' :
-                          indicator.severity === 'medium' ? '#ffdd44' : 'var(--brand-primary)',
+                            indicator.severity === 'high' ? '#ffaa44' :
+                              indicator.severity === 'medium' ? '#ffdd44' : 'var(--brand-primary)',
                         color: 'var(--text-inverse)',
                         borderRadius: '10rem',
                         fontSize: '0.65rem',
@@ -244,20 +232,20 @@ export const SilentStudentDemo = ({ judgeMode }) => {
                       </span>
                     </div>
                   </div>
-                  <div style={{ 
-                    width: '100%', 
-                    height: '10px', 
+                  <div style={{
+                    width: '100%',
+                    height: '10px',
                     backgroundColor: 'var(--bg-page)',
                     borderRadius: '5px',
                     overflow: 'hidden'
                   }}>
-                    <div style={{ 
-                      width: `${indicator.value}%`, 
-                      height: '100%', 
-                      backgroundColor: 
+                    <div style={{
+                      width: `${indicator.value}%`,
+                      height: '100%',
+                      backgroundColor:
                         indicator.severity === 'critical' ? '#ff4444' :
-                        indicator.severity === 'high' ? '#ffaa44' :
-                        indicator.severity === 'medium' ? '#ffdd44' : 'var(--brand-primary)',
+                          indicator.severity === 'high' ? '#ffaa44' :
+                            indicator.severity === 'medium' ? '#ffdd44' : 'var(--brand-primary)',
                       transition: 'width 0.3s ease'
                     }} />
                   </div>
@@ -265,18 +253,18 @@ export const SilentStudentDemo = ({ judgeMode }) => {
               ))}
             </div>
           </div>
-          
+
           {/* Recommendation */}
-          <div className="feature-card" style={{ 
-            borderRadius: '16px', 
+          <div className="feature-card" style={{
+            borderRadius: '16px',
             padding: '32px',
             backgroundColor: '#ff4444',
             border: 'none'
           }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px' }}>
-              <div style={{ 
-                width: '64px', 
-                height: '64px', 
+              <div style={{
+                width: '64px',
+                height: '64px',
                 backgroundColor: 'white',
                 borderRadius: '16px',
                 display: 'flex',
@@ -286,9 +274,9 @@ export const SilentStudentDemo = ({ judgeMode }) => {
               }}>
                 <Bell size={32} color="#ff4444" />
               </div>
-              
+
               <div style={{ flex: 1 }}>
-                <div style={{ 
+                <div style={{
                   fontSize: '0.75rem',
                   fontWeight: 600,
                   textTransform: 'uppercase',
@@ -302,8 +290,8 @@ export const SilentStudentDemo = ({ judgeMode }) => {
                 <p className="body-medium" style={{ color: 'white', marginBottom: '20px' }}>
                   {selectedStudent.recommendation}
                 </p>
-                
-                <div style={{ 
+
+                <div style={{
                   padding: '16px 20px',
                   backgroundColor: 'white',
                   borderRadius: '10px'
@@ -330,9 +318,9 @@ export const SilentStudentDemo = ({ judgeMode }) => {
           </div>
         </div>
       </div>
-      
+
       {/* Key Message */}
-      <div style={{ 
+      <div style={{
         marginTop: '32px',
         padding: '32px',
         backgroundColor: 'var(--secondary-olive)',
