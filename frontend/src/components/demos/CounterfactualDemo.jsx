@@ -30,7 +30,7 @@ ChartJS.register(
 export const CounterfactualDemo = () => {
   const [selectedStudentId, setSelectedStudentId] = useState(studentProfiles[0].id);
 
-  // ✅ Memoized baseStudent (fix infinite loop)
+  // ✅ FIX 1: memoized baseStudent
   const baseStudent = useMemo(() => {
     return studentProfiles.find(s => s.id === selectedStudentId) || studentProfiles[0];
   }, [selectedStudentId]);
@@ -55,18 +55,18 @@ export const CounterfactualDemo = () => {
     }
   });
 
-  // ✅ Reset sliders when student changes
+  // ✅ FIX 2: correct dependency
   useEffect(() => {
     setAttendance(baseStudent.attendance);
     setFinancialAid(baseStudent.financialAidReceived ? 100 : 0);
     setMentorship(baseStudent.mentorshipReceived ? 100 : 0);
   }, [baseStudent]);
 
-  // ✅ Calculate alternate scenario
+  // ✅ FIX 3: calculation useEffect with stable deps
   useEffect(() => {
     const attendanceImpact = (attendance - baseStudent.attendance) * 0.5;
-    const financialImpact = financialAid * 0.25;
-    const mentorshipImpact = mentorship * 0.15;
+    const financialImpact = (financialAid / 100) * 20;
+    const mentorshipImpact = (mentorship / 100) * 15;
 
     const timingMultiplier =
       interventionTiming === 1 ? 1.3 :
@@ -143,10 +143,15 @@ export const CounterfactualDemo = () => {
 
   return (
     <div>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-        {/* Controls */}
-        <div className="feature-card" style={{ padding: '32px' }}>
+        {/* Controls Panel */}
+        <div className="feature-card" style={{ borderRadius: '16px', padding: '32px' }}>
+          <h3 className="heading-4" style={{ color: 'var(--brand-primary)', marginBottom: '24px' }}>
+            INTERVENTION PARAMETERS
+          </h3>
+
           <StudentSelector
             selectedStudentId={selectedStudentId}
             onStudentSelect={setSelectedStudentId}
@@ -158,10 +163,7 @@ export const CounterfactualDemo = () => {
 
           <div className="grid grid-cols-3 gap-3">
             {[1, 2, 3].map(val => (
-              <button
-                key={val}
-                onClick={() => setInterventionTiming(val)}
-              >
+              <button key={val} onClick={() => setInterventionTiming(val)}>
                 Semester {val}
               </button>
             ))}
@@ -169,7 +171,7 @@ export const CounterfactualDemo = () => {
         </div>
 
         {/* Results */}
-        <div className="feature-card" style={{ padding: '32px', height: '400px' }}>
+        <div className="feature-card" style={{ borderRadius: '16px', padding: '32px', height: '400px' }}>
           <Line data={chartData} options={chartOptions} />
 
           <div>
