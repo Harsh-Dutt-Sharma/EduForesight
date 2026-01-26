@@ -22,7 +22,13 @@ ChartJS.register(
 );
 
 export const SilentStudentDemo = () => {
-  const [selectedStudent, setSelectedStudent] = useState(silentStudents[0]);
+  const [selectedStudent, setSelectedStudent] = useState(silentStudents?.[0] || null);
+
+  if (!selectedStudent) return <div className="p-8 text-center">Loading student data...</div>;
+
+  const getIndicatorValue = (metric) => {
+    return selectedStudent.indicators?.find(i => i.metric === metric)?.value || 0;
+  };
 
   const radarData = {
     labels: ['Complaints', 'Help-Seeking', 'Social Interaction', 'Participation', 'Visibility'],
@@ -37,10 +43,10 @@ export const SilentStudentDemo = () => {
       {
         label: selectedStudent.name,
         data: [
-          selectedStudent.indicators.find(i => i.metric === 'Complaints Filed').value,
-          selectedStudent.indicators.find(i => i.metric === 'Help-Seeking').value,
-          selectedStudent.indicators.find(i => i.metric === 'Social Interaction').value,
-          selectedStudent.indicators.find(i => i.metric === 'Participation').value,
+          getIndicatorValue('Complaints Filed'),
+          getIndicatorValue('Help-Seeking'),
+          getIndicatorValue('Social Interaction'),
+          getIndicatorValue('Participation'),
           20 // Visibility score
         ],
         backgroundColor: 'rgba(255, 68, 68, 0.2)',
@@ -209,7 +215,7 @@ export const SilentStudentDemo = () => {
             </h3>
 
             <div className="space-y-5">
-              {selectedStudent.indicators.map((indicator, idx) => (
+              {selectedStudent.indicators?.map((indicator, idx) => (
                 <div key={idx}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <span className="body-small" style={{ fontWeight: 600 }}>{indicator.metric}</span>

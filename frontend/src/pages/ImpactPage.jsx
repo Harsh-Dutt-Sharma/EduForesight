@@ -115,7 +115,7 @@ export const ImpactPage = () => {
                   <div>
                     <div className="caption" style={{ marginBottom: '8px' }}>Cost per Student</div>
                     <div className="heading-4" style={{ color: 'var(--brand-primary)' }}>
-                      ${intervention.data.costPerStudent.toLocaleString()}
+                      ₹{intervention.data.costPerStudent.toLocaleString('en-IN')}
                     </div>
                   </div>
 

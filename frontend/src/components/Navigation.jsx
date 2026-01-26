@@ -15,6 +15,8 @@ export const Navigation = () => {
     { path: '/impact', label: 'Impact' }
   ];
 
+
+
   const isActive = (path) => location.pathname === path;
 
   return (

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Slider } from '../ui/slider';
 import { studentProfiles, calculateCounterfactual } from '../../data/mockData';
+import { StudentSelector } from '../StudentSelector';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -27,7 +28,8 @@ ChartJS.register(
 );
 
 export const CounterfactualDemo = () => {
-  const baseStudent = studentProfiles[0];
+  const [selectedStudentId, setSelectedStudentId] = useState(studentProfiles[0].id);
+  const baseStudent = studentProfiles.find(s => s.id === selectedStudentId) || studentProfiles[0];
 
   const [attendance, setAttendance] = useState(baseStudent.attendance);
   const [financialAid, setFinancialAid] = useState(baseStudent.financialAidReceived ? 100 : 0);
@@ -48,6 +50,13 @@ export const CounterfactualDemo = () => {
       completionProbability: 100 - baseStudent.dropoutRisk
     }
   });
+
+  useEffect(() => {
+    // Reset sliders when student changes
+    setAttendance(baseStudent.attendance);
+    setFinancialAid(baseStudent.financialAidReceived ? 100 : 0);
+    setMentorship(baseStudent.mentorshipReceived ? 100 : 0);
+  }, [selectedStudentId]);
 
   useEffect(() => {
     // Calculate alternate scenario
@@ -172,6 +181,11 @@ export const CounterfactualDemo = () => {
 
           <div className="space-y-8">
             {/* Student Profile */}
+            <StudentSelector
+              selectedStudentId={selectedStudentId}
+              onStudentSelect={setSelectedStudentId}
+            />
+
             <div style={{
               padding: '20px',
               backgroundColor: 'var(--bg-page)',
@@ -206,7 +220,9 @@ export const CounterfactualDemo = () => {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                 <label className="body-small" style={{ fontWeight: 600 }}>Financial Aid Amount</label>
-                <span className="heading-5" style={{ color: 'var(--brand-primary)', fontSize: '1.2rem' }}>${(financialAid * 50).toLocaleString()}</span>
+                <span className="heading-5" style={{ color: 'var(--brand-primary)', fontSize: '1.2rem' }}>
+                  {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(financialAid * 4580)}
+                </span>
               </div>
               <Slider
                 value={[financialAid]}
@@ -217,7 +233,7 @@ export const CounterfactualDemo = () => {
                 className="w-full"
               />
               <p className="caption" style={{ marginTop: '8px', color: 'var(--text-secondary)' }}>
-                Range: $0 - $5,000 per semester
+                Range: ₹0 - ₹4,58,000 per semester
               </p>
             </div>
 

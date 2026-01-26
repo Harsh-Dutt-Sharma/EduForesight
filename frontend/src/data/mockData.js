@@ -6,7 +6,7 @@ export const studentProfiles = [
     name: 'Priya Sharma',
     attendance: 65,
     gpa: 2.8,
-    familyIncome: 25000,
+    familyIncome: 2289750,
     engagementScore: 45,
     complaintsCount: 1,
     mentorshipReceived: false,
@@ -19,7 +19,7 @@ export const studentProfiles = [
     name: 'Rahul Verma',
     attendance: 72,
     gpa: 3.1,
-    familyIncome: 35000,
+    familyIncome: 3205650,
     engagementScore: 58,
     complaintsCount: 0,
     mentorshipReceived: false,
@@ -29,16 +29,55 @@ export const studentProfiles = [
   },
   {
     id: 'STU003',
-    name: 'Ananya Patel',
+    name: 'Aisha Khan',
     attendance: 55,
     gpa: 2.5,
-    familyIncome: 18000,
+    familyIncome: 1648620,
     engagementScore: 32,
     complaintsCount: 0,
     mentorshipReceived: false,
     financialAidReceived: false,
     dropoutRisk: 85,
     silentStudentScore: 91
+  },
+  {
+    id: 'STU004',
+    name: 'Mohit Patel',
+    attendance: 88,
+    gpa: 3.8,
+    familyIncome: 4500000,
+    engagementScore: 90,
+    complaintsCount: 0,
+    mentorshipReceived: true,
+    financialAidReceived: false,
+    dropoutRisk: 15,
+    silentStudentScore: 20
+  },
+  {
+    id: 'STU005',
+    name: 'Neha Singh',
+    attendance: 78,
+    gpa: 3.2,
+    familyIncome: 2800000,
+    engagementScore: 70,
+    complaintsCount: 2,
+    mentorshipReceived: false,
+    financialAidReceived: true,
+    dropoutRisk: 40,
+    silentStudentScore: 45
+  },
+  {
+    id: 'STU006',
+    name: 'Arjun Mehta',
+    attendance: 60,
+    gpa: 2.7,
+    familyIncome: 1900000,
+    engagementScore: 50,
+    complaintsCount: 1,
+    mentorshipReceived: true,
+    financialAidReceived: true,
+    dropoutRisk: 70,
+    silentStudentScore: 65
   }
 ];
 
@@ -79,6 +118,42 @@ export const causalChains = {
     ],
     breakPoint: 'Compound Stress',
     intervention: 'Comprehensive support: Financial aid + counseling + academic coaching'
+  },
+  STU004: {
+    rootCause: 'Lack of Challenge',
+    chain: [
+      { stage: 'Advanced Proficiency', impact: 30, description: 'Capabilities exceed curriculum' },
+      { stage: 'Boredom', impact: 40, description: 'Loss of interest in classes' },
+      { stage: 'Selective Attendance', impact: 20, description: 'Skipping routine lectures' },
+      { stage: 'Disconnection', impact: 25, description: 'Feeling unaligned with peers' },
+      { stage: 'Potential Transfer', impact: 15, description: 'Considering other institutions' }
+    ],
+    breakPoint: 'Boredom',
+    intervention: 'Advanced placement + research opportunities'
+  },
+  STU005: {
+    rootCause: 'Health Issues',
+    chain: [
+      { stage: 'Chronic Illness', impact: 80, description: 'Frequent medical absences' },
+      { stage: 'Missed Coursework', impact: 70, description: 'Falling behind on assignments' },
+      { stage: 'Grade Drop', impact: 60, description: 'Performance decline' },
+      { stage: 'Motivation Loss', impact: 55, description: 'Feeling overwhelmed' },
+      { stage: 'Dropout Risk', impact: 40, description: 'Manageable with support' }
+    ],
+    breakPoint: 'Missed Coursework',
+    intervention: 'Remote learning options + deadline extensions'
+  },
+  STU006: {
+    rootCause: 'Language Barrier',
+    chain: [
+      { stage: 'Language Difficulty', impact: 75, description: 'Struggle with medium of instruction' },
+      { stage: 'Classroom Silence', impact: 65, description: 'Hesitant to speak up' },
+      { stage: 'Comprehension Gap', impact: 60, description: 'Missing key concepts' },
+      { stage: 'Exam Anxiety', impact: 70, description: 'Fear of written tests' },
+      { stage: 'Dropout Risk', impact: 70, description: 'High without support' }
+    ],
+    breakPoint: 'Language Difficulty',
+    intervention: 'Language bridge course + bilingual tutoring'
   }
 };
 
@@ -95,7 +170,7 @@ export const counterfactualScenarios = {
       expectedGPA: 3.2,
       engagementScore: 65,
       completionProbability: 48,
-      description: 'Provide $5000 financial aid package'
+      description: 'Provide ₹4,58,000 financial aid package'
     },
     mentorship: {
       dropoutProbability: 61,
@@ -131,7 +206,7 @@ export const counterfactualScenarios = {
 export const silentStudents = [
   {
     id: 'STU003',
-    name: 'Ananya Patel',
+    name: 'Aisha Khan',
     silenceScore: 91,
     riskScore: 85,
     indicators: [
@@ -167,24 +242,63 @@ export const silentStudents = [
       { metric: 'Participation', value: 58, severity: 'low' }
     ],
     recommendation: 'Include in study groups and social activities'
+  },
+  {
+    id: 'STU006',
+    name: 'Arjun Mehta',
+    silenceScore: 65,
+    riskScore: 70,
+    indicators: [
+      { metric: 'Complaints Filed', value: 1, severity: 'low' },
+      { metric: 'Help-Seeking', value: 20, severity: 'medium' },
+      { metric: 'Social Interaction', value: 40, severity: 'low' },
+      { metric: 'Participation', value: 50, severity: 'medium' }
+    ],
+    recommendation: 'Bilingual peer buddy assignment'
+  },
+  {
+    id: 'STU005',
+    name: 'Neha Singh',
+    silenceScore: 45,
+    riskScore: 40,
+    indicators: [
+      { metric: 'Complaints Filed', value: 2, severity: 'low' },
+      { metric: 'Help-Seeking', value: 40, severity: 'low' },
+      { metric: 'Social Interaction', value: 60, severity: 'low' },
+      { metric: 'Participation', value: 70, severity: 'low' }
+    ],
+    recommendation: 'Regular check-ins regarding health'
+  },
+  {
+    id: 'STU004',
+    name: 'Mohit Patel',
+    silenceScore: 20,
+    riskScore: 15,
+    indicators: [
+      { metric: 'Complaints Filed', value: 0, severity: 'low' },
+      { metric: 'Help-Seeking', value: 80, severity: 'low' },
+      { metric: 'Social Interaction', value: 90, severity: 'low' },
+      { metric: 'Participation', value: 90, severity: 'low' }
+    ],
+    recommendation: 'No action needed'
   }
 ];
 
 export const interventionImpact = {
   financialAid: {
-    costPerStudent: 5000,
+    costPerStudent: 458000,
     dropoutReduction: 26,
     roiMultiplier: 4.2,
     implementationTime: '2 weeks'
   },
   mentorship: {
-    costPerStudent: 1200,
+    costPerStudent: 110000,
     dropoutReduction: 17,
     roiMultiplier: 3.8,
     implementationTime: '4 weeks'
   },
   earlyIntervention: {
-    costPerStudent: 6200,
+    costPerStudent: 568000,
     dropoutReduction: 43,
     roiMultiplier: 6.5,
     implementationTime: '1 week'
@@ -196,7 +310,7 @@ export const systemMetrics = {
   dropoutsDetected: 2156,
   interventionsDeployed: 1834,
   successRate: 73,
-  avgCostSavings: 285000
+  avgCostSavings: 26103150
 };
 
 // Calculation functions for interactive demos
@@ -241,19 +355,55 @@ export const calculateSilenceScore = (complaints, helpSeeking, socialInteraction
 export const eisAlerts = [
   {
     id: 'EIS001',
-    name: 'Aman',
+    name: 'Priya Sharma',
     class: 'Class 8',
-    riskScore: 82,
+    riskScore: 78,
     reason: 'Attendance ↓, Marks ↓',
     status: 'Pending',
     history: []
   },
   {
     id: 'EIS002',
-    name: 'Riya',
+    name: 'Rahul Verma',
     class: 'Class 7',
-    riskScore: 65,
+    riskScore: 62,
     reason: 'Engagement ↓',
+    status: 'Pending',
+    history: []
+  },
+  {
+    id: 'EIS003',
+    name: 'Aisha Khan',
+    class: 'Class 9',
+    riskScore: 85,
+    reason: 'Critical Silence',
+    status: 'Flagged',
+    history: []
+  },
+  {
+    id: 'EIS004',
+    name: 'Mohit Patel',
+    class: 'Class 10',
+    riskScore: 15,
+    reason: 'Stellar Performance',
+    status: 'Monitored',
+    history: []
+  },
+  {
+    id: 'EIS005',
+    name: 'Neha Singh',
+    class: 'Class 7',
+    riskScore: 40,
+    reason: 'Health Absences',
+    status: 'Pending',
+    history: []
+  },
+  {
+    id: 'EIS006',
+    name: 'Arjun Mehta',
+    class: 'Class 8',
+    riskScore: 70,
+    reason: 'Language Barrier',
     status: 'Pending',
     history: []
   }
